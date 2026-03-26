@@ -1,0 +1,21 @@
+# Social media and sites that block automated requests
+https://twitter.com/.*
+https://x.com/.*
+https://www.linkedin.com/.*
+https://www.reddit.com/.*
+https://discord.gg/.*
+https://discord.com/.*
+
+# Sites with aggressive rate limiting
+https://www.youtube.com/.*
+https://medium.com/.*
+
+# GitHub rate limiting
+https://github.com/.*/stargazers
+https://github.com/.*/network/members
+
+# Marketplace links that may require auth
+https://marketplace.visualstudio.com/.*
+
+# Shield badge URLs
+https://img.shields.io/.*

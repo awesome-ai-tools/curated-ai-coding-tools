@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curated AI Coding Tools</title>
+  <meta name="description" content="A curated list of AI-powered tools for software developers. Discover the best AI code editors, CLI tools, code completion, review, testing, and DevOps tools.">
+  <meta property="og:title" content="Curated AI Coding Tools">
+  <meta property="og:description" content="A curated list of AI-powered tools for software developers.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #21262d;
+      --border-color: #30363d;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-link: #58a6ff;
+      --accent-blue: #58a6ff;
+      --accent-purple: #bc8cff;
+      --accent-orange: #f78166;
+      --accent-green: #3fb950;
+      --accent-ssemble: #f97316;
+      --card-hover: #1c2128;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--text-link); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--accent-purple); }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #58a6ff, #bc8cff, #f78166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+    .header-badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .header-badges img { height: 22px; }
+
+    /* Search */
+    .search-container {
+      max-width: 600px;
+      margin: 30px auto 0;
+      position: relative;
+    }
+    .search-container svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      width: 18px;
+      height: 18px;
+    }
+    #search {
+      width: 100%;
+      padding: 14px 16px 14px 48px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #search:focus { border-color: var(--accent-blue); }
+    #search::placeholder { color: var(--text-secondary); }
+
+    /* Main layout */
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    /* Category filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+      justify-content: center;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--accent-blue); color: var(--text-primary); }
+    .filter-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    /* Featured card */
+    .featured {
+      background: linear-gradient(135deg, rgba(249,115,22,0.12) 0%, rgba(249,115,22,0.04) 100%);
+      border: 1px solid rgba(249,115,22,0.3);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      transition: border-color 0.2s;
+    }
+    .featured:hover { border-color: var(--accent-ssemble); }
+    .featured-badge {
+      background: var(--accent-ssemble);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .featured-content { flex: 1; }
+    .featured-content h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .featured-content h3 a { color: var(--accent-ssemble); }
+    .featured-content h3 a:hover { color: #fb923c; }
+    .featured-content p { color: var(--text-secondary); font-size: 0.9rem; }
+    .featured-links { display: flex; gap: 12px; margin-top: 12px; }
+    .featured-links a {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .featured-links .primary {
+      background: var(--accent-ssemble);
+      color: #fff;
+    }
+    .featured-links .primary:hover { background: #ea580c; color: #fff; }
+    .featured-links .secondary {
+      background: rgba(249,115,22,0.15);
+      color: var(--accent-ssemble);
+    }
+    .featured-links .secondary:hover { background: rgba(249,115,22,0.25); color: var(--accent-ssemble); }
+
+    /* Section */
+    .section { margin-bottom: 40px; }
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Tool grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .tool-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .tool-card:hover {
+      border-color: var(--accent-blue);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+    .tool-card h4 { font-size: 1rem; margin-bottom: 6px; }
+    .tool-card h4 a { color: var(--text-primary); }
+    .tool-card h4 a:hover { color: var(--accent-blue); }
+    .tool-card p { color: var(--text-secondary); font-size: 0.85rem; flex: 1; }
+    .tool-card .tool-meta {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .tool-tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: rgba(88,166,255,0.1);
+      color: var(--accent-blue);
+      border: 1px solid rgba(88,166,255,0.2);
+    }
+
+    /* Submit button */
+    .submit-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--accent-blue);
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 28px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(88,166,255,0.3);
+      transition: all 0.2s;
+      z-index: 100;
+    }
+    .submit-float:hover { background: #79c0ff; transform: translateY(-2px); }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 { font-size: 1.3rem; margin-bottom: 20px; }
+    .modal label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--accent-blue); }
+    .modal textarea { resize: vertical; min-height: 80px; }
+    .modal-actions { display: flex; gap: 12px; margin-top: 24px; justify-content: flex-end; }
+    .modal-actions button {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-cancel { background: var(--bg-tertiary); color: var(--text-primary); }
+    .btn-cancel:hover { background: var(--border-color); }
+    .btn-submit { background: var(--accent-blue); color: #fff; }
+    .btn-submit:hover { background: #79c0ff; }
+
+    /* No results */
+    .no-results {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-secondary);
+      display: none;
+    }
+    .no-results.visible { display: block; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+    .footer a { color: var(--text-secondary); }
+    .footer a:hover { color: var(--text-primary); }
+
+    /* Counter */
+    .tool-count {
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .header h1 { font-size: 1.7rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .featured { flex-direction: column; align-items: flex-start; }
+      .submit-float { bottom: 16px; right: 16px; padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h1>Curated AI Coding Tools</h1>
+    <p>A curated collection of AI-powered tools for software developers, covering every stage of the development workflow.</p>
+    <div class="header-badges">
+      <a href="https://github.com/awesome-ai-tools/curated-ai-coding-tools"><img src="https://img.shields.io/github/stars/awesome-ai-tools/curated-ai-coding-tools?style=flat&color=58a6ff" alt="Stars"></a>
+      <a href="https://github.com/awesome-ai-tools/curated-ai-coding-tools/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License"></a>
+      <a href="https://github.com/awesome-ai-tools/curated-ai-coding-tools/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
+    </div>
+    <div class="search-container">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Search tools..." autocomplete="off">
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="editors">Editors & IDEs</button>
+      <button class="filter-btn" data-category="cli">CLI Tools</button>
+      <button class="filter-btn" data-category="completion">Code Completion</button>
+      <button class="filter-btn" data-category="review">Code Review</button>
+      <button class="filter-btn" data-category="testing">Testing</button>
+      <button class="filter-btn" data-category="docs">Documentation</button>
+      <button class="filter-btn" data-category="search">Code Search</button>
+      <button class="filter-btn" data-category="devops">DevOps</button>
+    </div>
+
+    <!-- Featured -->
+    <div class="featured" data-category="featured" id="featured-card">
+      <div>
+        <span class="featured-badge">Featured</span>
+      </div>
+      <div class="featured-content">
+        <h3><a href="https://www.ssemble.com" target="_blank" rel="noopener">Ssemble AI Clipping</a></h3>
+        <p>AI-powered video clipping tool that automatically creates short-form clips from long videos. Available as an MCP server for seamless integration into AI coding and automation workflows.</p>
+        <div class="featured-links">
+          <a href="https://www.ssemble.com" target="_blank" rel="noopener" class="primary">Visit Website</a>
+          <a href="https://www.npmjs.com/package/@ssemble/mcp-server" target="_blank" rel="noopener" class="secondary">MCP Server</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="tools-container">
+
+      <!-- AI Code Editors & IDEs -->
+      <div class="section" data-section="editors">
+        <h2 class="section-title"><span class="section-icon" style="background:rgba(88,166,255,0.15);color:var(--accent-blue);">&#9998;</span> AI Code Editors & IDEs <span class="tool-count">12</span></h2>
+        <div class="tools-grid">
+          <div class="tool-card" data-category="editors" data-name="cursor" data-keywords="cursor ai editor vscode code generation">
+            <h4><a href="https://www.cursor.com/" target="_blank" rel="noopener">Cursor</a></h4>
+            <p>AI-first code editor built on VS Code with native AI chat, code generation, and multi-file editing capabilities.</p>
+            <div class="tool-meta"><span class="tool-tag">Editor</span><span class="tool-tag">AI Chat</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="windsurf" data-keywords="windsurf codeium ide cascade agentic">
+            <h4><a href="https://codeium.com/windsurf" target="_blank" rel="noopener">Windsurf (Codeium)</a></h4>
+            <p>Agentic IDE by Codeium with Cascade flows for multi-file AI-driven development and intelligent code suggestions.</p>
+            <div class="tool-meta"><span class="tool-tag">IDE</span><span class="tool-tag">Agentic</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="zed" data-keywords="zed editor multiplayer performance rust">
+            <h4><a href="https://zed.dev/" target="_blank" rel="noopener">Zed</a></h4>
+            <p>High-performance, multiplayer code editor with built-in AI assistant and language model integration.</p>
+            <div class="tool-meta"><span class="tool-tag">Editor</span><span class="tool-tag">Open Source</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="replit" data-keywords="replit browser ide agent fullstack cloud">
+            <h4><a href="https://replit.com/" target="_blank" rel="noopener">Replit</a></h4>
+            <p>Browser-based IDE with Replit Agent for building full-stack applications from natural language prompts.</p>
+            <div class="tool-meta"><span class="tool-tag">Cloud IDE</span><span class="tool-tag">Agent</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="bolt" data-keywords="bolt new stackblitz browser fullstack deploy">
+            <h4><a href="https://bolt.new/" target="_blank" rel="noopener">Bolt.new</a></h4>
+            <p>In-browser AI development environment by StackBlitz that scaffolds, edits, and deploys full-stack web apps.</p>
+            <div class="tool-meta"><span class="tool-tag">Cloud IDE</span><span class="tool-tag">Deploy</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="v0" data-keywords="v0 vercel react ui component generative">
+            <h4><a href="https://v0.dev/" target="_blank" rel="noopener">v0.dev</a></h4>
+            <p>Generative UI tool by Vercel that creates React components and pages from text and image prompts.</p>
+            <div class="tool-meta"><span class="tool-tag">UI Gen</span><span class="tool-tag">React</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="lovable" data-keywords="lovable app builder fullstack generation">
+            <h4><a href="https://lovable.dev/" target="_blank" rel="noopener">Lovable</a></h4>
+            <p>AI-powered full-stack app builder that generates production-ready applications from natural language descriptions.</p>
+            <div class="tool-meta"><span class="tool-tag">App Builder</span><span class="tool-tag">Full Stack</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="jetbrains" data-keywords="jetbrains ai assistant intellij pycharm webstorm">
+            <h4><a href="https://www.jetbrains.com/ai/" target="_blank" rel="noopener">JetBrains AI Assistant</a></h4>
+            <p>AI assistant integrated across all JetBrains IDEs for code completion, chat, and intelligent refactoring.</p>
+            <div class="tool-meta"><span class="tool-tag">IDE Plugin</span><span class="tool-tag">Multi-IDE</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="vscode copilot" data-keywords="vscode visual studio code github copilot extension">
+            <h4><a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot" target="_blank" rel="noopener">VS Code + GitHub Copilot</a></h4>
+            <p>Visual Studio Code with the GitHub Copilot extension for inline AI-powered code suggestions and chat.</p>
+            <div class="tool-meta"><span class="tool-tag">Extension</span><span class="tool-tag">VS Code</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="trae" data-keywords="trae bytedance ide builder agentic">
+            <h4><a href="https://www.trae.ai/" target="_blank" rel="noopener">Trae</a></h4>
+            <p>AI-powered IDE by ByteDance with Builder mode for agentic multi-file coding and inline AI chat.</p>
+            <div class="tool-meta"><span class="tool-tag">IDE</span><span class="tool-tag">Agentic</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="void" data-keywords="void editor open source cursor alternative own models">
+            <h4><a href="https://voideditor.com/" target="_blank" rel="noopener">Void</a></h4>
+            <p>Open-source AI code editor, a Cursor alternative that lets you use your own AI models and API keys.</p>
+            <div class="tool-meta"><span class="tool-tag">Editor</span><span class="tool-tag">Open Source</span></div>
+          </div>
+          <div class="tool-card" data-category="editors" data-name="pearai" data-keywords="pearai pear open source chat inline multi-model">
+            <h4><a href="https://trypear.ai/" target="_blank" rel="noopener">PearAI</a></h4>
+            <p>Open-source AI code editor with integrated chat, inline generation, and multi-model support.</p>
+            <div class="tool-meta"><span class="tool-tag">Editor</span><span class="tool-tag">Open Source</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI CLI Tools -->
+      <div class="section" data-section="cli">
+        <h2 class="section-title"><span class="section-icon" style="background:rgba(188,140,255,0.15);color:var(--accent-purple);">&#9658;</span> AI CLI Tools <span class="tool-count">10</span></h2>
+        <div class="tools-grid">
+          <div class="tool-card" data-category="cli" data-name="claude code" data-keywords="claude code anthropic cli terminal agentic">
+            <h4><a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener">Claude Code</a></h4>
+            <p>Anthropic's agentic CLI tool for coding tasks -- reads, edits, and manages code directly from the terminal.</p>
+            <div class="tool-meta"><span class="tool-tag">CLI</span><span class="tool-tag">Agentic</span></div>
+          </div>
+          <div class="tool-card" data-category="cli" data-name="aider" data-keywords="aider pair programming terminal git open source">
+            <h4><a href="https://aider.chat/" target="_blank" rel="noopener">Aider</a></h4>
+            <p>Open-source AI pair programming tool for the terminal that works with local and remote git repositories.</p>
+            <div class="tool-meta"><span class="tool-tag">CLI</span><span class="tool-tag">Open Source</span></div>
+          </div>
+          <div class="tool-card" data-category="cli" data-name="github copilot cli" data-keywords="github copilot cli command line shell suggestions">
+            <h4><a href="https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line" target="_blank" rel="noopener">GitHub Copilot CLI</a></h4>
+            <p>AI-powered command-line suggestions for shell commands, git operations, and the GitHub CLI.</p>
+            <div class="tool-meta"><span class="tool-tag">CLI</span><span class="tool-tag">GitHub</span></div>
+          </div>
+          <div class="tool-card" data-category="cli" data-name="warp" data-keywords="warp terminal ai modern agent mode shell">
+            <h4><a href="https://www.warp.dev/" target="_blank" rel="noopener">Warp</a></h4>
+            <p>Modern terminal with built-in AI command search, natural language to shell translation, and Agent Mode.</p>
+            <div class="tool-meta"><span class="tool-tag">Terminal</span><span class="tool-tag">AI Chat</span></div>
+          </div>
+          <div class="tool-card" data-category="cli" data-name="amazon q cli" data-keywords="amazon q cli aws command line bash shell">
+            <h4><a href="https://aws.amazon.com/q/developer/" target="_blank" rel="noopener">Amazon Q CLI</a></h4>
+            <p>AWS's AI assistant for the command line with shell completions and natural language to bash translation.</p>
+            <div class="tool-meta"><span class="tool-tag">CLI</span><span class="tool-tag">AWS</span></div>
+          </div>
+          <div class="tool-card" data-category="cli" data-name="open interpreter" data-keywords="open interpreter run code terminal chatgpt interface">
+            <h4><a href="https://www.openinterpreter.com/" target="_blank" rel="noopener">Open Interpreter</a></h4>
+            <p>Open-source tool that lets language models run code on your computer via a ChatGPT-like terminal interface.</p>
+            <div class="tool-meta"><span class="tool-tag">CLI</span><span class="tool-tag">Open Source</span></div>
+          </div>
+          <div class="tool-card" data-category="cli" data-name="codex cli" data-keywords="codex cli openai coding agent sandbox terminal">
+            <h4><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Codex CLI</a></h4>
+            <p>OpenAI's open-source CLI coding agent that runs in the terminal with sandboxed code execution.</p>
+            <div class="tool-meta"><span class="tool-tag">CLI</span><span class="tool-tag">Open Source</span></div>
+          </div>
+          <div class="tool-card" data-category="cli" data-name="goose" data-keywords="goose block developer agent automate command line">
+            <h4><a href="https://block.github.io/goose/" target="_blank" rel="noopener">Goose</a></h4>
+            <p>Open-source AI developer agent by Block that automates coding tasks from the command line.</p>
+            <div class="tool-meta"><span class="tool-tag">CLI</span><span class="tool-tag">Agent</span></div>
+          </div>
+          <div class="tool-card" data-category="cli" data-name="cline" data-keywords="cline autonomous agent vscode files commands browser">
+            <h4><a href="https://github.com/cline/cline" target="_blank" rel="noopener">Cline</a></h4>
+            <p>Autonomous AI coding agent for VS Code that can create/edit files, run commands, and use the browser.</p>
+            <div class="tool-meta"><span class="tool-tag">VS Code</span><span class="tool-tag">Agent</span></div>
+          </div>
+          <div class="tool-card" data-category="cli" data-name="continue" data-keywords="continue open source chat autocomplete vscode jetbrains">
+            <h4><a href="https://www.continue.dev/" target="_blank" rel="noopener">Continue</a></h4>
+            <p>Open-source AI code assistant that brings chat, autocomplete, and edit to VS Code and JetBrains.</p>
+            <div class="tool-meta"><span class="tool-tag">Extension</span><span class="tool-tag">Open Source</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Completion -->
+      <div class="section" data-section="completion">
+        <h2 class="section-title"><span class="section-icon" style="background:rgba(63,185,80,0.15);color:var(--accent-green);">&#10003;</span> Code Completion <span class="tool-count">10</span></h2>
+        <div class="tools-grid">
+          <div class="tool-card" data-category="completion" data-name="github copilot" data-keywords="github copilot openai pair programmer suggestions">
+            <h4><a href="https://github.com/features/copilot" target="_blank" rel="noopener">GitHub Copilot</a></h4>
+            <p>AI pair programmer by GitHub/OpenAI that provides real-time code suggestions directly in your editor.</p>
+            <div class="tool-meta"><span class="tool-tag">Completion</span><span class="tool-tag">Multi-Editor</span></div>
+          </div>
+          <div class="tool-card" data-category="completion" data-name="tabnine" data-keywords="tabnine code assistant whole-line function privacy">
+            <h4><a href="https://www.tabnine.com/" target="_blank" rel="noopener">Tabnine</a></h4>
+            <p>AI code assistant with whole-line and full-function completions with privacy-focused on-premise options.</p>
+            <div class="tool-meta"><span class="tool-tag">Completion</span><span class="tool-tag">Privacy</span></div>
+          </div>
+          <div class="tool-card" data-category="completion" data-name="supermaven" data-keywords="supermaven fast completion context window million token">
+            <h4><a href="https://supermaven.com/" target="_blank" rel="noopener">Supermaven</a></h4>
+            <p>Ultra-fast AI code completion with a 1 million token context window for highly relevant suggestions.</p>
+            <div class="tool-meta"><span class="tool-tag">Completion</span><span class="tool-tag">Fast</span></div>
+          </div>
+          <div class="tool-card" data-category="completion" data-name="codeium" data-keywords="codeium free code completion 70 languages 40 editors">
+            <h4><a href="https://codeium.com/" target="_blank" rel="noopener">Codeium</a></h4>
+            <p>Free AI-powered code completion supporting 70+ languages across 40+ code editors.</p>
+            <div class="tool-meta"><span class="tool-tag">Completion</span><span class="tool-tag">Free</span></div>
+          </div>
+          <div class="tool-card" data-category="completion" data-name="amazon q developer" data-keywords="amazon q developer aws code suggestions security">
+            <h4><a href="https://aws.amazon.com/q/developer/" target="_blank" rel="noopener">Amazon Q Developer</a></h4>
+            <p>AWS's AI coding companion with inline code suggestions, security scanning, and code transformation.</p>
+            <div class="tool-meta"><span class="tool-tag">Completion</span><span class="tool-tag">AWS</span></div>
+          </div>
+          <div class="tool-card" data-category="completion" data-name="cody sourcegraph" data-keywords="cody sourcegraph codebase context completions answers">
+            <h4><a href="https://sourcegraph.com/cody" target="_blank" rel="noopener">Cody by Sourcegraph</a></h4>
+            <p>AI coding assistant that uses your entire codebase as context for intelligent completions and answers.</p>
+            <div class="tool-meta"><span class="tool-tag">Completion</span><span class="tool-tag">Codebase-aware</span></div>
+          </div>
+          <div class="tool-card" data-category="completion" data-name="codestral mistral" data-keywords="codestral mistral code model 80 languages generation">
+            <h4><a href="https://mistral.ai/news/codestral" target="_blank" rel="noopener">Codestral by Mistral</a></h4>
+            <p>Mistral's code-specialized model trained on 80+ programming languages for code generation tasks.</p>
+            <div class="tool-meta"><span class="tool-tag">Model</span><span class="tool-tag">Multi-lang</span></div>
+          </div>
+          <div class="tool-card" data-category="completion" data-name="qodo codiumai" data-keywords="qodo codiumai code integrity test generation suggestions">
+            <h4><a href="https://www.qodo.ai/" target="_blank" rel="noopener">Qodo (CodiumAI)</a></h4>
+            <p>AI tool focused on code integrity with intelligent suggestions and automatic test generation.</p>
+            <div class="tool-meta"><span class="tool-tag">Completion</span><span class="tool-tag">Testing</span></div>
+          </div>
+          <div class="tool-card" data-category="completion" data-name="askcodi" data-keywords="askcodi code generation test documentation assistant">
+            <h4><a href="https://www.askcodi.com/" target="_blank" rel="noopener">AskCodi</a></h4>
+            <p>AI coding assistant with code generation, test creation, and documentation generation capabilities.</p>
+            <div class="tool-meta"><span class="tool-tag">Completion</span><span class="tool-tag">Multi-feature</span></div>
+          </div>
+          <div class="tool-card" data-category="completion" data-name="blackbox ai" data-keywords="blackbox ai code generation autocomplete search repositories">
+            <h4><a href="https://www.blackbox.ai/" target="_blank" rel="noopener">Blackbox AI</a></h4>
+            <p>AI-powered code generation and autocomplete with real-time code search across repositories.</p>
+            <div class="tool-meta"><span class="tool-tag">Completion</span><span class="tool-tag">Search</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Review & Quality -->
+      <div class="section" data-section="review">
+        <h2 class="section-title"><span class="section-icon" style="background:rgba(247,129,102,0.15);color:var(--accent-orange);">&#128269;</span> Code Review & Quality <span class="tool-count">10</span></h2>
+        <div class="tools-grid">
+          <div class="tool-card" data-category="review" data-name="coderabbit" data-keywords="coderabbit code review pull request automated feedback">
+            <h4><a href="https://coderabbit.ai/" target="_blank" rel="noopener">CodeRabbit</a></h4>
+            <p>AI-powered code review tool that provides contextual feedback on pull requests automatically.</p>
+            <div class="tool-meta"><span class="tool-tag">Review</span><span class="tool-tag">PR</span></div>
+          </div>
+          <div class="tool-card" data-category="review" data-name="sourcery" data-keywords="sourcery refactoring code quality automated reviewer">
+            <h4><a href="https://sourcery.ai/" target="_blank" rel="noopener">Sourcery</a></h4>
+            <p>Automated AI code reviewer that suggests refactoring improvements and catches quality issues in PRs.</p>
+            <div class="tool-meta"><span class="tool-tag">Review</span><span class="tool-tag">Refactoring</span></div>
+          </div>
+          <div class="tool-card" data-category="review" data-name="codacy" data-keywords="codacy code quality security analysis automated review">
+            <h4><a href="https://www.codacy.com/" target="_blank" rel="noopener">Codacy</a></h4>
+            <p>Automated code quality platform with AI-assisted code review and security vulnerability analysis.</p>
+            <div class="tool-meta"><span class="tool-tag">Quality</span><span class="tool-tag">Security</span></div>
+          </div>
+          <div class="tool-card" data-category="review" data-name="pr-agent" data-keywords="pr-agent qodo open source automated pr analysis description">
+            <h4><a href="https://github.com/qodo-ai/pr-agent" target="_blank" rel="noopener">PR-Agent by Qodo</a></h4>
+            <p>Open-source AI tool for automated PR analysis, code review, suggestions, and description generation.</p>
+            <div class="tool-meta"><span class="tool-tag">PR</span><span class="tool-tag">Open Source</span></div>
+          </div>
+          <div class="tool-card" data-category="review" data-name="sonarqube" data-keywords="sonarqube sonar code quality security static analysis">
+            <h4><a href="https://www.sonarsource.com/products/sonarqube/" target="_blank" rel="noopener">SonarQube</a></h4>
+            <p>Code quality and security platform with AI-enhanced bug and vulnerability detection.</p>
+            <div class="tool-meta"><span class="tool-tag">Quality</span><span class="tool-tag">Security</span></div>
+          </div>
+          <div class="tool-card" data-category="review" data-name="deepsource" data-keywords="deepsource bugs anti-patterns security automated fixes">
+            <h4><a href="https://deepsource.com/" target="_blank" rel="noopener">DeepSource</a></h4>
+            <p>Automated code review tool that finds bugs, anti-patterns, and security issues with AI-powered fixes.</p>
+            <div class="tool-meta"><span class="tool-tag">Review</span><span class="tool-tag">Autofix</span></div>
+          </div>
+          <div class="tool-card" data-category="review" data-name="snyk code" data-keywords="snyk code static analysis security vulnerabilities realtime">
+            <h4><a href="https://snyk.io/product/snyk-code/" target="_blank" rel="noopener">Snyk Code</a></h4>
+            <p>AI-powered static analysis for finding and fixing security vulnerabilities in real-time.</p>
+            <div class="tool-meta"><span class="tool-tag">Security</span><span class="tool-tag">SAST</span></div>
+          </div>
+          <div class="tool-card" data-category="review" data-name="semgrep" data-keywords="semgrep static analysis rules bugs standards lightweight">
+            <h4><a href="https://semgrep.dev/" target="_blank" rel="noopener">Semgrep</a></h4>
+            <p>Lightweight static analysis with AI-assisted rule writing for finding bugs and enforcing coding standards.</p>
+            <div class="tool-meta"><span class="tool-tag">SAST</span><span class="tool-tag">Rules</span></div>
+          </div>
+          <div class="tool-card" data-category="review" data-name="ellipsis" data-keywords="ellipsis ai reviewer pr bugs fixes questions github">
+            <h4><a href="https://www.ellipsis.dev/" target="_blank" rel="noopener">Ellipsis</a></h4>
+            <p>AI code reviewer that automatically reviews PRs, fixes bugs, and answers code questions in GitHub.</p>
+            <div class="tool-meta"><span class="tool-tag">Review</span><span class="tool-tag">GitHub</span></div>
+          </div>
+          <div class="tool-card" data-category="review" data-name="what the diff" data-keywords="what the diff pull request diff summary human readable">
+            <h4><a href="https://whatthediff.ai/" target="_blank" rel="noopener">What The Diff</a></h4>
+            <p>AI-powered tool that reviews pull request diffs and generates human-readable change summaries.</p>
+            <div class="tool-meta"><span class="tool-tag">PR</span><span class="tool-tag">Summary</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Testing -->
+      <div class="section" data-section="testing">
+        <h2 class="section-title"><span class="section-icon" style="background:rgba(63,185,80,0.15);color:var(--accent-green);">&#9881;</span> AI Testing <span class="tool-count">10</span></h2>
+        <div class="tools-grid">
+          <div class="tool-card" data-category="testing" data-name="testim" data-keywords="testim end-to-end test automation self-healing smart locators">
+            <h4><a href="https://www.testim.io/" target="_blank" rel="noopener">Testim</a></h4>
+            <p>AI-powered end-to-end test automation platform with self-healing tests and smart element locators.</p>
+            <div class="tool-meta"><span class="tool-tag">E2E</span><span class="tool-tag">Self-healing</span></div>
+          </div>
+          <div class="tool-card" data-category="testing" data-name="mabl" data-keywords="mabl intelligent test automation auto-healing regression">
+            <h4><a href="https://www.mabl.com/" target="_blank" rel="noopener">Mabl</a></h4>
+            <p>Intelligent test automation platform with AI-driven auto-healing and continuous regression testing.</p>
+            <div class="tool-meta"><span class="tool-tag">E2E</span><span class="tool-tag">Auto-heal</span></div>
+          </div>
+          <div class="tool-card" data-category="testing" data-name="katalon" data-keywords="katalon test automation smart wait self-healing visual">
+            <h4><a href="https://katalon.com/" target="_blank" rel="noopener">Katalon</a></h4>
+            <p>AI-augmented test automation platform with smart wait, self-healing, and visual testing capabilities.</p>
+            <div class="tool-meta"><span class="tool-tag">Platform</span><span class="tool-tag">Visual</span></div>
+          </div>
+          <div class="tool-card" data-category="testing" data-name="qa wolf" data-keywords="qa wolf playwright tests coverage full-service automated">
+            <h4><a href="https://www.qawolf.com/" target="_blank" rel="noopener">QA Wolf</a></h4>
+            <p>Full-service automated testing with AI-generated Playwright tests and 80% coverage guarantee.</p>
+            <div class="tool-meta"><span class="tool-tag">Service</span><span class="tool-tag">Playwright</span></div>
+          </div>
+          <div class="tool-card" data-category="testing" data-name="playwright" data-keywords="playwright microsoft end-to-end testing codegen browser">
+            <h4><a href="https://playwright.dev/" target="_blank" rel="noopener">Playwright</a></h4>
+            <p>Microsoft's end-to-end testing framework with codegen for auto-generating test scripts from user actions.</p>
+            <div class="tool-meta"><span class="tool-tag">Framework</span><span class="tool-tag">Open Source</span></div>
+          </div>
+          <div class="tool-card" data-category="testing" data-name="applitools" data-keywords="applitools visual testing monitoring visual ai pixel comparison">
+            <h4><a href="https://applitools.com/" target="_blank" rel="noopener">Applitools</a></h4>
+            <p>AI-powered visual testing and monitoring platform with Visual AI for pixel-perfect UI comparisons.</p>
+            <div class="tool-meta"><span class="tool-tag">Visual</span><span class="tool-tag">Monitoring</span></div>
+          </div>
+          <div class="tool-card" data-category="testing" data-name="diffblue" data-keywords="diffblue cover java unit tests automatic coverage">
+            <h4><a href="https://www.diffblue.com/" target="_blank" rel="noopener">Diffblue Cover</a></h4>
+            <p>AI tool that automatically writes comprehensive Java unit tests with high code coverage.</p>
+            <div class="tool-meta"><span class="tool-tag">Unit Tests</span><span class="tool-tag">Java</span></div>
+          </div>
+          <div class="tool-card" data-category="testing" data-name="qodo test" data-keywords="qodo codiumai test suite behavior edge cases generation">
+            <h4><a href="https://www.qodo.ai/" target="_blank" rel="noopener">Qodo (Test Gen)</a></h4>
+            <p>Generates meaningful test suites by analyzing code behavior, edge cases, and potential failure points.</p>
+            <div class="tool-meta"><span class="tool-tag">Test Gen</span><span class="tool-tag">Analysis</span></div>
+          </div>
+          <div class="tool-card" data-category="testing" data-name="carbonate" data-keywords="carbonate natural language browser tests end-to-end">
+            <h4><a href="https://carbonate.dev/" target="_blank" rel="noopener">Carbonate</a></h4>
+            <p>AI testing tool that converts natural language instructions into end-to-end browser tests automatically.</p>
+            <div class="tool-meta"><span class="tool-tag">E2E</span><span class="tool-tag">NLP</span></div>
+          </div>
+          <div class="tool-card" data-category="testing" data-name="octomind" data-keywords="octomind ai agent e2e playwright auto-discover generate maintain">
+            <h4><a href="https://www.octomind.dev/" target="_blank" rel="noopener">Octomind</a></h4>
+            <p>AI-powered end-to-end test agent that auto-discovers, generates, and maintains Playwright tests.</p>
+            <div class="tool-meta"><span class="tool-tag">E2E</span><span class="tool-tag">Agent</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Documentation -->
+      <div class="section" data-section="docs">
+        <h2 class="section-title"><span class="section-icon" style="background:rgba(188,140,255,0.15);color:var(--accent-purple);">&#128196;</span> Documentation <span class="tool-count">10</span></h2>
+        <div class="tools-grid">
+          <div class="tool-card" data-category="docs" data-name="mintlify" data-keywords="mintlify documentation developer docs auto-generate beautiful">
+            <h4><a href="https://mintlify.com/" target="_blank" rel="noopener">Mintlify</a></h4>
+            <p>AI-powered documentation platform that auto-generates and maintains beautiful developer documentation.</p>
+            <div class="tool-meta"><span class="tool-tag">Docs</span><span class="tool-tag">Auto-gen</span></div>
+          </div>
+          <div class="tool-card" data-category="docs" data-name="swimm" data-keywords="swimm internal documentation auto-generate code-coupled">
+            <h4><a href="https://swimm.io/" target="_blank" rel="noopener">Swimm</a></h4>
+            <p>AI-powered internal documentation tool that auto-generates docs coupled to your codebase.</p>
+            <div class="tool-meta"><span class="tool-tag">Internal</span><span class="tool-tag">Code-coupled</span></div>
+          </div>
+          <div class="tool-card" data-category="docs" data-name="readme" data-keywords="readme api documentation interactive generate maintain">
+            <h4><a href="https://readme.com/" target="_blank" rel="noopener">ReadMe</a></h4>
+            <p>Interactive API documentation platform with AI features for generating and maintaining docs.</p>
+            <div class="tool-meta"><span class="tool-tag">API Docs</span><span class="tool-tag">Interactive</span></div>
+          </div>
+          <div class="tool-card" data-category="docs" data-name="docusaurus" data-keywords="docusaurus meta open source documentation framework static site">
+            <h4><a href="https://docusaurus.io/" target="_blank" rel="noopener">Docusaurus</a></h4>
+            <p>Meta's open-source documentation framework with community AI plugins for content generation.</p>
+            <div class="tool-meta"><span class="tool-tag">Framework</span><span class="tool-tag">Open Source</span></div>
+          </div>
+          <div class="tool-card" data-category="docs" data-name="stenography" data-keywords="stenography automatic documentation codebase real-time">
+            <h4><a href="https://stenography.dev/" target="_blank" rel="noopener">Stenography</a></h4>
+            <p>AI tool that automatically generates documentation for codebases in real-time as you code.</p>
+            <div class="tool-meta"><span class="tool-tag">Auto-doc</span><span class="tool-tag">Real-time</span></div>
+          </div>
+          <div class="tool-card" data-category="docs" data-name="theneo" data-keywords="theneo api documentation auto-generate interactive specs">
+            <h4><a href="https://www.theneo.io/" target="_blank" rel="noopener">Theneo</a></h4>
+            <p>AI-powered API documentation tool that auto-generates interactive docs from API specifications.</p>
+            <div class="tool-meta"><span class="tool-tag">API Docs</span><span class="tool-tag">Auto-gen</span></div>
+          </div>
+          <div class="tool-card" data-category="docs" data-name="scribe" data-keywords="scribe step-by-step guides screen recording documentation">
+            <h4><a href="https://scribehow.com/" target="_blank" rel="noopener">Scribe</a></h4>
+            <p>AI documentation tool that auto-generates step-by-step guides from screen recordings.</p>
+            <div class="tool-meta"><span class="tool-tag">Guides</span><span class="tool-tag">Recording</span></div>
+          </div>
+          <div class="tool-card" data-category="docs" data-name="gitbook" data-keywords="gitbook documentation ai search content generation teams">
+            <h4><a href="https://www.gitbook.com/" target="_blank" rel="noopener">GitBook</a></h4>
+            <p>Documentation platform with AI-powered search and content generation for technical teams.</p>
+            <div class="tool-meta"><span class="tool-tag">Platform</span><span class="tool-tag">AI Search</span></div>
+          </div>
+          <div class="tool-card" data-category="docs" data-name="notion ai" data-keywords="notion ai generate edit summarize technical documentation">
+            <h4><a href="https://www.notion.so/product/ai" target="_blank" rel="noopener">Notion AI</a></h4>
+            <p>Notion's built-in AI for generating, editing, and summarizing technical documentation and notes.</p>
+            <div class="tool-meta"><span class="tool-tag">Workspace</span><span class="tool-tag">AI Writing</span></div>
+          </div>
+          <div class="tool-card" data-category="docs" data-name="almanac" data-keywords="almanac ai document platform smart templates auto-generation">
+            <h4><a href="https://almanac.io/" target="_blank" rel="noopener">Almanac</a></h4>
+            <p>AI-powered document platform with smart templates and auto-generation for technical content.</p>
+            <div class="tool-meta"><span class="tool-tag">Platform</span><span class="tool-tag">Templates</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Search & Understanding -->
+      <div class="section" data-section="search">
+        <h2 class="section-title"><span class="section-icon" style="background:rgba(88,166,255,0.15);color:var(--accent-blue);">&#128270;</span> Code Search & Understanding <span class="tool-count">10</span></h2>
+        <div class="tools-grid">
+          <div class="tool-card" data-category="search" data-name="sourcegraph cody" data-keywords="sourcegraph cody codebase search explain generate">
+            <h4><a href="https://sourcegraph.com/cody" target="_blank" rel="noopener">Sourcegraph Cody</a></h4>
+            <p>AI assistant that understands your entire codebase for search, explanations, and code generation.</p>
+            <div class="tool-meta"><span class="tool-tag">Search</span><span class="tool-tag">Codebase</span></div>
+          </div>
+          <div class="tool-card" data-category="search" data-name="bloop" data-keywords="bloop code search natural language repos understand">
+            <h4><a href="https://bloop.ai/" target="_blank" rel="noopener">Bloop</a></h4>
+            <p>AI-powered code search engine using natural language to find and understand code across repositories.</p>
+            <div class="tool-meta"><span class="tool-tag">Search</span><span class="tool-tag">NLP</span></div>
+          </div>
+          <div class="tool-card" data-category="search" data-name="greptile" data-keywords="greptile codebase understanding index repos questions source">
+            <h4><a href="https://www.greptile.com/" target="_blank" rel="noopener">Greptile</a></h4>
+            <p>AI tool for understanding codebases that indexes repos and answers questions with source references.</p>
+            <div class="tool-meta"><span class="tool-tag">Understanding</span><span class="tool-tag">Q&A</span></div>
+          </div>
+          <div class="tool-card" data-category="search" data-name="phind" data-keywords="phind developer search engine code solutions citations">
+            <h4><a href="https://www.phind.com/" target="_blank" rel="noopener">Phind</a></h4>
+            <p>AI-powered search engine for developers that provides code solutions with source citations.</p>
+            <div class="tool-meta"><span class="tool-tag">Search</span><span class="tool-tag">Developer</span></div>
+          </div>
+          <div class="tool-card" data-category="search" data-name="grep app" data-keywords="grep app code search git repositories regex public">
+            <h4><a href="https://grep.app/" target="_blank" rel="noopener">Grep.app</a></h4>
+            <p>Search engine for code across half a million public Git repositories with regex support.</p>
+            <div class="tool-meta"><span class="tool-tag">Search</span><span class="tool-tag">Regex</span></div>
+          </div>
+          <div class="tool-card" data-category="search" data-name="buildt" data-keywords="buildt ai code search large codebases natural language">
+            <h4><a href="https://www.buildt.ai/" target="_blank" rel="noopener">Buildt AI</a></h4>
+            <p>AI tool for searching and understanding large codebases using natural language queries.</p>
+            <div class="tool-meta"><span class="tool-tag">Search</span><span class="tool-tag">NLP</span></div>
+          </div>
+          <div class="tool-card" data-category="search" data-name="mutable ai" data-keywords="mutable ai codebase intelligence auto-documentation wiki semantic">
+            <h4><a href="https://mutable.ai/" target="_blank" rel="noopener">Mutable AI</a></h4>
+            <p>AI-powered codebase intelligence with auto-documentation, wiki generation, and semantic search.</p>
+            <div class="tool-meta"><span class="tool-tag">Intelligence</span><span class="tool-tag">Wiki</span></div>
+          </div>
+          <div class="tool-card" data-category="search" data-name="codesee" data-keywords="codesee visualization understanding maps dependency analysis">
+            <h4><a href="https://www.codesee.io/" target="_blank" rel="noopener">CodeSee</a></h4>
+            <p>Codebase visualization and understanding platform with AI-powered maps and dependency analysis.</p>
+            <div class="tool-meta"><span class="tool-tag">Visualization</span><span class="tool-tag">Maps</span></div>
+          </div>
+          <div class="tool-card" data-category="search" data-name="cosine genie" data-keywords="cosine genie codebase trained deep understanding generation">
+            <h4><a href="https://cosine.sh/" target="_blank" rel="noopener">Cosine (Genie)</a></h4>
+            <p>AI coding assistant trained on your codebase that deeply understands code for search and generation.</p>
+            <div class="tool-meta"><span class="tool-tag">AI Agent</span><span class="tool-tag">Deep</span></div>
+          </div>
+          <div class="tool-card" data-category="search" data-name="cursor chat search" data-keywords="cursor chat codebase questions project context">
+            <h4><a href="https://www.cursor.com/" target="_blank" rel="noopener">Cursor Chat</a></h4>
+            <p>Codebase-aware AI chat within the Cursor editor for asking questions about your entire project.</p>
+            <div class="tool-meta"><span class="tool-tag">Chat</span><span class="tool-tag">Editor</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI DevOps & Deployment -->
+      <div class="section" data-section="devops">
+        <h2 class="section-title"><span class="section-icon" style="background:rgba(247,129,102,0.15);color:var(--accent-orange);">&#9729;</span> AI DevOps & Deployment <span class="tool-count">10</span></h2>
+        <div class="tools-grid">
+          <div class="tool-card" data-category="devops" data-name="harness" data-keywords="harness ai devops deployment verification automated rollback">
+            <h4><a href="https://www.harness.io/" target="_blank" rel="noopener">Harness AI</a></h4>
+            <p>AI-powered DevOps platform with intelligent deployment verification and automated rollbacks.</p>
+            <div class="tool-meta"><span class="tool-tag">CI/CD</span><span class="tool-tag">Verification</span></div>
+          </div>
+          <div class="tool-card" data-category="devops" data-name="spacelift" data-keywords="spacelift iac management policy enforcement drift detection">
+            <h4><a href="https://spacelift.io/" target="_blank" rel="noopener">Spacelift</a></h4>
+            <p>Infrastructure-as-code management platform with AI-assisted policy enforcement and drift detection.</p>
+            <div class="tool-meta"><span class="tool-tag">IaC</span><span class="tool-tag">Policy</span></div>
+          </div>
+          <div class="tool-card" data-category="devops" data-name="env0" data-keywords="env0 environment service cost estimation iac automation">
+            <h4><a href="https://www.env0.com/" target="_blank" rel="noopener">env0</a></h4>
+            <p>Environment-as-a-service platform with AI-powered cost estimation and IaC workflow automation.</p>
+            <div class="tool-meta"><span class="tool-tag">IaC</span><span class="tool-tag">Cost</span></div>
+          </div>
+          <div class="tool-card" data-category="devops" data-name="kubiya" data-keywords="kubiya ai devops assistant conversational workflows infrastructure">
+            <h4><a href="https://www.kubiya.ai/" target="_blank" rel="noopener">Kubiya</a></h4>
+            <p>AI-powered DevOps assistant with conversational workflows for infrastructure management tasks.</p>
+            <div class="tool-meta"><span class="tool-tag">DevOps</span><span class="tool-tag">Chat</span></div>
+          </div>
+          <div class="tool-card" data-category="devops" data-name="airplane" data-keywords="airplane internal tools workflow automation devops engineering">
+            <h4><a href="https://www.airplane.dev/" target="_blank" rel="noopener">Airplane</a></h4>
+            <p>Internal tools platform with AI-powered workflow automation for DevOps and engineering operations.</p>
+            <div class="tool-meta"><span class="tool-tag">Internal Tools</span><span class="tool-tag">Automation</span></div>
+          </div>
+          <div class="tool-card" data-category="devops" data-name="cortex" data-keywords="cortex developer portal scorecards service catalog management">
+            <h4><a href="https://www.cortex.io/" target="_blank" rel="noopener">Cortex</a></h4>
+            <p>Internal developer portal with AI-driven scorecards and comprehensive service catalog management.</p>
+            <div class="tool-meta"><span class="tool-tag">Portal</span><span class="tool-tag">Catalog</span></div>
+          </div>
+          <div class="tool-card" data-category="devops" data-name="linearb" data-keywords="linearb engineering management workflow automation metrics ai">
+            <h4><a href="https://linearb.io/" target="_blank" rel="noopener">LinearB</a></h4>
+            <p>AI-powered engineering management platform with workflow automation and development metrics.</p>
+            <div class="tool-meta"><span class="tool-tag">Management</span><span class="tool-tag">Metrics</span></div>
+          </div>
+          <div class="tool-card" data-category="devops" data-name="gitpod" data-keywords="gitpod cloud development environment automated dev setup">
+            <h4><a href="https://www.gitpod.io/" target="_blank" rel="noopener">Gitpod</a></h4>
+            <p>Cloud development environment with AI-enabled automated and reproducible dev environment setups.</p>
+            <div class="tool-meta"><span class="tool-tag">Cloud Dev</span><span class="tool-tag">Automation</span></div>
+          </div>
+          <div class="tool-card" data-category="devops" data-name="pulumi ai" data-keywords="pulumi ai infrastructure code generate cloud providers">
+            <h4><a href="https://www.pulumi.com/ai/" target="_blank" rel="noopener">Pulumi AI</a></h4>
+            <p>AI assistant for generating infrastructure-as-code using Pulumi across all major cloud providers.</p>
+            <div class="tool-meta"><span class="tool-tag">IaC</span><span class="tool-tag">Multi-cloud</span></div>
+          </div>
+          <div class="tool-card" data-category="devops" data-name="datadog bits ai" data-keywords="datadog bits ai incident investigation infrastructure monitoring">
+            <h4><a href="https://www.datadoghq.com/product/platform/bits-ai/" target="_blank" rel="noopener">Datadog Bits AI</a></h4>
+            <p>AI assistant for Datadog that helps with incident investigation and infrastructure monitoring.</p>
+            <div class="tool-meta"><span class="tool-tag">Monitoring</span><span class="tool-tag">Incidents</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="no-results" id="no-results">
+      <h3>No tools found</h3>
+      <p>Try a different search term or category filter.</p>
+    </div>
+  </main>
+
+  <!-- Submit button -->
+  <button class="submit-float" id="submit-btn">+ Submit a Tool</button>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h2>Submit a Tool</h2>
+      <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:8px;">Suggest a new AI coding tool to be added to this list.</p>
+      <form id="submit-form" action="https://github.com/awesome-ai-tools/curated-ai-coding-tools/issues/new?template=add-ai-coding-tool.md" method="get" target="_blank">
+        <label for="tool-name">Tool Name *</label>
+        <input type="text" id="tool-name" name="title" placeholder="e.g., My AI Tool" required>
+
+        <label for="tool-category">Category *</label>
+        <select id="tool-category" required>
+          <option value="">Select a category...</option>
+          <option value="AI Code Editors & IDEs">AI Code Editors & IDEs</option>
+          <option value="AI CLI Tools">AI CLI Tools</option>
+          <option value="Code Completion">Code Completion</option>
+          <option value="Code Review & Quality">Code Review & Quality</option>
+          <option value="AI Testing">AI Testing</option>
+          <option value="Documentation">Documentation</option>
+          <option value="Code Search & Understanding">Code Search & Understanding</option>
+          <option value="AI DevOps & Deployment">AI DevOps & Deployment</option>
+        </select>
+
+        <label for="tool-url">Website URL *</label>
+        <input type="url" id="tool-url" placeholder="https://example.com" required>
+
+        <label for="tool-desc">Description</label>
+        <textarea id="tool-desc" placeholder="Brief description of what the tool does..."></textarea>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+          <button type="submit" class="btn-submit">Submit via GitHub</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>
+      <a href="https://github.com/awesome-ai-tools/curated-ai-coding-tools">GitHub</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/awesome-ai-tools/curated-ai-coding-tools/blob/main/CONTRIBUTING.md">Contributing</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/awesome-ai-tools/curated-ai-coding-tools/blob/main/LICENSE">MIT License</a>
+    </p>
+    <p style="margin-top:8px;">&copy; 2026 awesome-ai-tools</p>
+  </footer>
+
+  <script>
+    // Search
+    const searchInput = document.getElementById('search');
+    const toolsContainer = document.getElementById('tools-container');
+    const sections = toolsContainer.querySelectorAll('.section');
+    const featuredCard = document.getElementById('featured-card');
+    const noResults = document.getElementById('no-results');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    let activeCategory = 'all';
+
+    function filterAndSearch() {
+      const query = searchInput.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      // Featured card visibility
+      if (activeCategory === 'all' || activeCategory === 'featured') {
+        const featuredText = featuredCard.textContent.toLowerCase();
+        if (!query || featuredText.includes(query)) {
+          featuredCard.style.display = '';
+        } else {
+          featuredCard.style.display = 'none';
+        }
+      } else {
+        featuredCard.style.display = 'none';
+      }
+
+      sections.forEach(section => {
+        const sectionCategory = section.dataset.section;
+        const cards = section.querySelectorAll('.tool-card');
+        let sectionVisible = 0;
+
+        if (activeCategory !== 'all' && activeCategory !== sectionCategory) {
+          section.style.display = 'none';
+          return;
+        }
+
+        section.style.display = '';
+
+        cards.forEach(card => {
+          const name = card.dataset.name || '';
+          const keywords = card.dataset.keywords || '';
+          const text = (name + ' ' + keywords + ' ' + card.textContent).toLowerCase();
+
+          if (!query || text.includes(query)) {
+            card.style.display = '';
+            sectionVisible++;
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (sectionVisible === 0) {
+          section.style.display = 'none';
+        }
+      });
+
+      if (visibleCount === 0 && featuredCard.style.display === 'none') {
+        noResults.classList.add('visible');
+      } else {
+        noResults.classList.remove('visible');
+      }
+    }
+
+    searchInput.addEventListener('input', filterAndSearch);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        filterAndSearch();
+      });
+    });
+
+    // Modal
+    const submitBtn = document.getElementById('submit-btn');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const submitForm = document.getElementById('submit-form');
+
+    submitBtn.addEventListener('click', () => {
+      modalOverlay.classList.add('active');
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      modalOverlay.classList.remove('active');
+    });
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove('active');
+      }
+    });
+
+    submitForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('tool-name').value;
+      const category = document.getElementById('tool-category').value;
+      const url = document.getElementById('tool-url').value;
+      const desc = document.getElementById('tool-desc').value;
+
+      const title = encodeURIComponent(`[Addition] ${name}`);
+      const body = encodeURIComponent(
+        `## Tool Information\n\n**Tool Name:** ${name}\n**Website URL:** ${url}\n**Category:** ${category}\n\n## Description\n\n${desc}\n\n## Tool Status\n\n- [ ] The tool is publicly available\n- [ ] The tool is actively maintained\n- [ ] The tool uses AI/ML as a core feature\n- [ ] The tool is relevant to software development\n- [ ] All provided URLs are working`
+      );
+
+      window.open(
+        `https://github.com/awesome-ai-tools/curated-ai-coding-tools/issues/new?title=${title}&body=${body}&labels=addition`,
+        '_blank'
+      );
+
+      modalOverlay.classList.remove('active');
+      submitForm.reset();
+    });
+
+    // Keyboard shortcut
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+      if (e.key === 'Escape') {
+        modalOverlay.classList.remove('active');
+        searchInput.blur();
+      }
+    });
+  </script>
+</body>
+</html>
