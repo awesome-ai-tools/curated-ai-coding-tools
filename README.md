@@ -70,6 +70,7 @@ Command-line tools that bring AI assistance directly into your terminal workflow
 | Tool | Description | Link |
 |------|-------------|------|
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | Anthropic's agentic CLI tool for coding tasks — reads, edits, and manages code from the terminal. | [Docs](https://docs.anthropic.com/en/docs/claude-code) |
+| [Toprank](https://github.com/nowork-studio/toprank) | Open-source Claude Code plugin and skill set for SEO, Google Ads, content writing, and CMS optimization workflows. | [GitHub](https://github.com/nowork-studio/toprank) |
 | [Aider](https://aider.chat/) | Open-source AI pair programming tool for the terminal that works with local and remote git repos. | [GitHub](https://github.com/Aider-AI/aider) |
 | [GitHub Copilot CLI](https://githubnext.com/projects/copilot-cli) | AI-powered command-line suggestions for shell commands, git operations, and GitHub CLI. | [Docs](https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line) |
 | [Warp](https://www.warp.dev/) | Modern terminal with built-in AI command search, natural language to shell translation, and Agent Mode. | [Website](https://www.warp.dev/) |
