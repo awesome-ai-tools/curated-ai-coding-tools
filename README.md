@@ -79,6 +79,7 @@ Command-line tools that bring AI assistance directly into your terminal workflow
 | [Goose](https://block.github.io/goose/) | Open-source AI developer agent by Block that automates coding tasks from the command line. | [GitHub](https://github.com/block/goose) |
 | [Cline](https://github.com/cline/cline) | Autonomous AI coding agent for VS Code that can create/edit files, run commands, and use the browser. | [GitHub](https://github.com/cline/cline) |
 | [Continue](https://www.continue.dev/) | Open-source AI code assistant that brings chat, autocomplete, and edit to VS Code and JetBrains. | [GitHub](https://github.com/continuedev/continue) |
+| [Loki Mode](https://github.com/asklokesh/loki-mode) | Autonomous spec-to-product CLI coding agent with a verification gate that vetoes a premature "done". | [GitHub](https://github.com/asklokesh/loki-mode) |
 
 ## Code Completion
 
