@@ -120,6 +120,7 @@ AI-powered tools for automated testing, test generation, and quality assurance.
 
 | Tool | Description | Link |
 |------|-------------|------|
+| [Agent QA](https://github.com/vostride/agent-qa) | Authors and runs natural-language web and mobile regression tests with reviewable run evidence. | [GitHub](https://github.com/vostride/agent-qa) |
 | [Testim](https://www.testim.io/) | AI-powered end-to-end test automation platform with self-healing tests and smart locators. | [Website](https://www.testim.io/) |
 | [Mabl](https://www.mabl.com/) | Intelligent test automation platform with AI-driven auto-healing and regression testing. | [Website](https://www.mabl.com/) |
 | [Katalon](https://katalon.com/) | AI-augmented test automation platform with smart wait, self-healing, and visual testing. | [Website](https://katalon.com/) |
