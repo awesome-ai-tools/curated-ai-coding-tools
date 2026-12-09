@@ -179,6 +179,7 @@ AI tools that assist with continuous integration, deployment, infrastructure man
 | [Cortex](https://www.cortex.io/) | Internal developer portal with AI-driven scorecards and service catalog management. | [Website](https://www.cortex.io/) |
 | [LinearB](https://linearb.io/) | AI-powered engineering management platform with workflow automation and metrics. | [Website](https://linearb.io/) |
 | [Gitpod](https://www.gitpod.io/) | Cloud development environment with AI-enabled automated and reproducible dev setups. | [Website](https://www.gitpod.io/) |
+| [ProPR](https://github.com/integry/propr) | Runs coding agents in parallel in isolated jobs and turns labeled GitHub issues into reviewable pull requests. | [Website](https://propr.dev/) |
 | [Pulumi AI](https://www.pulumi.com/ai/) | AI assistant for generating infrastructure-as-code using Pulumi across cloud providers. | [Website](https://www.pulumi.com/ai/) |
 | [Datadog Bits AI](https://www.datadoghq.com/product/platform/bits-ai/) | AI assistant for Datadog that helps with incident investigation and infrastructure monitoring. | [Website](https://www.datadoghq.com/product/platform/bits-ai/) |
 
